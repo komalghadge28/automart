@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Automart - Home</title>
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+<body>
+
+<!-- Navbar -->
+<div th:replace="layout/header :: navbar"></div>
+
+<!-- Hero Image Slider -->
+<section class="hero-section">
+    <div class="slider-container">
+        <div class="slide fade">
+            <img src="https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg" alt="car1">
+        </div>
+        <div class="slide fade">
+            <img src="https://images.pexels.com/photos/358070/pexels-photo-358070.jpeg" alt="car2">
+        </div>
+        <div class="slide fade">
+            <img src="https://images.pexels.com/photos/1149831/pexels-photo-1149831.jpeg" alt="car3">
+        </div>
+    </div>
+</section>
+
+<!-- Available Cars -->
+<section class="cards-section">
+    <h1>Welcome to Automart: Online car Marketplace</h1>
+    <p>Register as Seller to list your car or browse approved cars to buy!</p>
+
+    <h2>Available Cars for Sale</h2>
+
+    <div class="car-container">
+
+        <!-- Loop through list of cars -->
+        <div class="car-card" th:each="car : ${cars}">
+            <img th:src="${car.imageUrl}" alt="car"/>
+            <h3 th:text="${car.name}">Car Name</h3>
+            <p th:text="${car.year} + ' • ' + ${car.km} + ' km • ' + ${car.city}">2018 • 45,000 km • Pune</p>
+            <span class="price" th:text="'₹' + ${car.price}">₹6,50,000</span>
+
+            <a class="btn" th:href="@{/cars/details/{id}(id=${car.id})}">View Details</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 AutoMart • Contact: automart@example.com</p>
+</footer>
+
+<script>
+    let slideIndex = 0;
+    showSlides();
+
+    function showSlides() {
+        let slides = document.getElementsByClassName("slide");
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].style.display = "none";
+        }
+        slideIndex++;
+        if (slideIndex > slides.length) slideIndex = 1;
+        slides[slideIndex - 1].style.display = "block";
+        setTimeout(showSlides, 2500); // Slide changes every 2.5s
+    }
+</script>
+
+</body>
+</html>
